@@ -1,0 +1,379 @@
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+  --bg:     #f7f5f0;
+  --ink:    #1d1c19;
+  --muted:  #6e6a60;
+  --line:   #ded8cd;
+  --panel:  #fffdf8;
+  --wood:   #2f8f5b;
+  --fire:   #c94f3a;
+  --earth:  #bc8a2c;
+  --metal:  #9b9a92;
+  --water:  #2f5d93;
+  --shadow: 0 18px 50px rgba(31,26,18,.10);
+  --radius: 16px;
+}
+
+*  { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(47,143,91,.12), transparent 28%),
+    radial-gradient(circle at 80% 0%,  rgba(201,79,58,.10), transparent 24%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "SUIT","Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+img           { max-width: 100%; display: block; }
+
+/* ── Layout ────────────────────────────────────────────── */
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+}
+
+/* intro */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 400px;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.intro-meta { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.intro-meta .eyebrow { margin-bottom:0; }
+.element-wheel-image { width:100%; max-width:400px; margin-left:auto; border-radius:12px; }
+
+/* workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: 360px minmax(0,1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* panel */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.panel-head { margin-bottom: 24px; }
+.panel-head h2 { margin: 4px 0 0; font-size: 1.25rem; }
+
+/* ── Typography ────────────────────────────────────────── */
+h1 { font-size: clamp(1.5rem,3.5vw,2rem); font-weight:800; line-height:1.25; margin:0 0 12px; }
+h2 { font-size: 1.15rem; font-weight:700; margin:0 0 8px; }
+h3 { font-size: 1rem;    font-weight:700; margin:0 0 6px; }
+p  { margin: 0 0 12px; line-height: 1.7; }
+.eyebrow  { margin:0 0 10px; color:var(--earth); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.lede     { color:var(--muted); font-size:.95rem; margin-bottom:20px; }
+
+/* ── Form ──────────────────────────────────────────────── */
+.field { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+.field span { font-size:.85rem; font-weight:600; color:var(--muted); }
+.field input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  transition: border-color .15s;
+}
+.field input:focus { outline:none; border-color:var(--earth); }
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.segmented label { flex:1; }
+.segmented input[type=radio] { display:none; }
+.segmented span {
+  display: block;
+  padding: 9px 0;
+  text-align: center;
+  font-size: .9rem;
+  cursor: pointer;
+  border-right: 1px solid var(--line);
+  transition: background .15s, color .15s;
+}
+.segmented label:last-child span { border-right:none; }
+.segmented input:checked + span  { background:var(--earth); color:#fff; font-weight:700; }
+
+.check-field { display:flex; align-items:center; gap:8px; margin-bottom:12px; font-size:.9rem; cursor:pointer; }
+.check-field input { width:16px; height:16px; accent-color:var(--earth); }
+
+.notice {
+  font-size: .8rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--earth) 6%, transparent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.actions { display:flex; gap:10px; }
+.primary-button {
+  flex:1; padding:12px; border:none; border-radius:8px;
+  background:var(--earth); color:#fff; font-weight:700; cursor:pointer;
+  transition: opacity .15s;
+}
+.primary-button:hover  { opacity:.9; }
+.primary-button:disabled { opacity:.5; cursor:wait; }
+.ghost-button {
+  padding:12px 18px; border:1px solid var(--line); border-radius:8px;
+  background:transparent; cursor:pointer; font-weight:600; color:var(--ink);
+  transition: background .15s;
+}
+.ghost-button:hover { background:var(--bg); }
+.primary-link {
+  display:inline-block; font-size:.85rem; color:var(--earth); font-weight:600;
+  text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--earth) 40%,transparent);
+}
+.hidden { display:none !important; }
+
+/* ── Result area ───────────────────────────────────────── */
+.empty-state { color:var(--muted); font-size:.95rem; line-height:1.7; }
+
+/* pillars */
+.pillars { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+.pillar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+  background: var(--panel);
+}
+.pillar-card .label    { font-size:.75rem; color:var(--muted); font-weight:700; letter-spacing:.06em; margin-bottom:6px; }
+.pillar-card .kanji    { font-size:1.5rem; font-weight:800; margin-bottom:2px; }
+.pillar-card .reading  { font-size:.8rem;  color:var(--muted); }
+.pillar-card .element-tag {
+  display:inline-block; margin-top:8px; padding:2px 8px; border-radius:999px;
+  font-size:.7rem; font-weight:700; background:var(--line); color:var(--ink);
+}
+.pillar-card.unknown { opacity:.45; }
+
+/* element bars */
+.summary { margin-bottom:24px; }
+.bars    { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.bar-row { display:grid; grid-template-columns:36px 1fr 32px; gap:8px; align-items:center; font-size:.85rem; }
+.bar-bg  { background:var(--line); border-radius:999px; height:10px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px; transition:width .4s ease; }
+.bar-fill.wood  { background:var(--wood);  }
+.bar-fill.fire  { background:var(--fire);  }
+.bar-fill.earth { background:var(--earth); }
+.bar-fill.metal { background:var(--metal); }
+.bar-fill.water { background:var(--water); }
+.deficient-section { margin-bottom:24px; }
+
+/* luck / year */
+.section-head { margin-bottom:16px; }
+.section-head .label { font-size:.75rem; color:var(--muted); font-weight:700; letter-spacing:.06em; margin-bottom:4px; }
+.luck-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin-bottom:24px; }
+.luck-card { border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--panel); font-size:.85rem; }
+.luck-card .luck-title { font-weight:700; margin-bottom:4px; }
+.luck-card .luck-body  { color:var(--muted); line-height:1.6; }
+
+/* ── Tables (모바일 최적화) ─────────────────────────────── */
+.report-section { margin-bottom:32px; }
+.report-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.report-section-head h3 { margin:0; }
+.row-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 테이블 컨테이너: 가로 스크롤 */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.table-wrap::-webkit-scrollbar { height: 4px; }
+.table-wrap::-webkit-scrollbar-thumb { background: var(--line); border-radius:2px; }
+
+/* compact 표 */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+  min-width: 420px; /* 모바일에서 가로 스크롤 트리거 */
+  white-space: nowrap;
+}
+.report-table th,
+.report-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.report-table tr:last-child td { border-bottom:none; }
+.report-table thead th {
+  background: color-mix(in srgb, var(--earth) 8%, var(--panel));
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+/* 첫 번째 열 sticky */
+.report-table th:first-child,
+.report-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+  z-index: 1;
+  font-weight: 600;
+  min-width: 60px;
+}
+.report-table thead th:first-child {
+  background: color-mix(in srgb, var(--earth) 8%, var(--panel));
+}
+
+/* 오행 색상 뱃지 */
+.el { display:inline-block; padding:1px 6px; border-radius:4px; font-size:.72rem; font-weight:700; }
+.el-wood  { background:color-mix(in srgb,var(--wood)  18%,#fff); color:var(--wood);  }
+.el-fire  { background:color-mix(in srgb,var(--fire)  18%,#fff); color:var(--fire);  }
+.el-earth { background:color-mix(in srgb,var(--earth) 18%,#fff); color:var(--earth); }
+.el-metal { background:color-mix(in srgb,var(--metal) 22%,#fff); color:#666;         }
+.el-water { background:color-mix(in srgb,var(--water) 18%,#fff); color:var(--water); }
+
+/* 대운 현재 강조 */
+.daewoon-current { background:color-mix(in srgb,var(--earth) 10%,var(--panel)) !important; }
+.daewoon-current td:first-child { color:var(--earth); }
+
+/* 사주 해설 */
+.detailed-reading { margin-bottom:32px; }
+.reading-body p   { line-height:1.8; color:var(--muted); font-size:.9rem; }
+
+/* ── 천연석 추천 ───────────────────────────────────────── */
+.stone-section         { margin-bottom:32px; }
+.stone-element-section { margin-bottom:28px; }
+
+.stone-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stone-section-head .el { font-size:.9rem; padding:3px 10px; }
+.stone-tone    { font-size:.82rem; color:var(--muted); }
+.stone-summary { margin:4px 0 0; font-size:.85rem; color:var(--muted); width:100%; }
+
+/* 원석 아이템 목록 */
+.stone-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.stone-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 원석 + 팔찌 이미지 나란히 */
+.stone-media-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--line);
+}
+.stone-buy-link        { display:block; overflow:hidden; }
+.stone-thumb,
+.bracelet-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform .2s;
+  display: block;
+}
+.stone-buy-link:hover .stone-thumb,
+.stone-buy-link:hover .bracelet-thumb { transform: scale(1.04); }
+
+/* 원석 텍스트 정보 */
+.stone-info {
+  padding: 10px 12px 12px;
+  font-size: .82rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stone-name    { font-weight:700; }
+.stone-meaning { color:var(--muted); line-height:1.5; flex:1; }
+.stone-buy-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--earth);
+  border-radius: 6px;
+  color: var(--earth);
+  font-weight: 700;
+  font-size: .78rem;
+  text-decoration: none;
+  text-align: center;
+  transition: background .15s, color .15s;
+}
+.stone-buy-btn:hover { background:var(--earth); color:#fff; }
+
+@media (max-width: 600px) {
+  .stone-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 음양력 정보 */
+.calendar-section  { margin-bottom:24px; }
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+  gap: 8px;
+}
+.calendar-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: .82rem;
+}
+.calendar-item .ci-label { color:var(--muted); font-size:.72rem; margin-bottom:2px; }
+.calendar-item .ci-value { font-weight:700; }
+.calendar-note { font-size:.78rem; color:var(--muted); margin-top:8px; }
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .intro     { grid-template-columns:1fr; }
+  .element-wheel { display:none; }
+  .workspace { grid-template-columns:1fr; }
+}
+@media (max-width: 600px) {
+  .app-shell   { padding:24px 0 60px; }
+  .pillars     { grid-template-columns:repeat(2,1fr); }
+  .panel       { padding:20px 16px; }
+  .luck-grid   { grid-template-columns:1fr 1fr; }
+  .stone-grid  { grid-template-columns:repeat(2,1fr); }
+}
