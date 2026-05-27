@@ -11,11 +11,7 @@
 
 // 스마트스토어 기본 URL (개별 URL 미지정 시 fallback)
 const DEFAULT_STORE_URL =
-  "https://smartstore.naver.com/diachae/products/13198469969" +
-  "?nl-ts-pid=jmTp0dqos5wssNkfsXR-078576" +
-  "&NaPm=ct%3Dmpmpq3z3%7Cci%3DCnRsbQAAAZ5kn1orAH57Ng%2E%2E02" +
-  "%7Ctr%3Dpmax%7Chk%3D0df335c9e0b65ba8a66532f86fe5aa785ab74218" +
-  "%7Cnacn%3DeeGcHwAeCbYJF";
+  "https://smartstore.naver.com/diachae?NaPm=ct%3Dmpo5j9bu%7Cci%3Dcheckout%7Ctr%3Dds%7Ctrx%3Dnull%7Chk%3Db00418db51d707d34d9320c483da8a52aeaaad8c";
 
 /**
  * 원석 데이터 정의

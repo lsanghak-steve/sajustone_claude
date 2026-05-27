@@ -47,6 +47,19 @@ img           { max-width: 100%; display: block; }
 }
 .intro-meta { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
 .intro-meta .eyebrow { margin-bottom:0; }
+.app-version {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
 .element-wheel-image { width:100%; max-width:400px; margin-left:auto; border-radius:12px; }
 
 /* workspace */
@@ -347,22 +360,39 @@ p  { margin: 0 0 12px; line-height: 1.7; }
 }
 
 /* 음양력 정보 */
-.calendar-section  { margin-bottom:24px; }
+.calendar-section { margin-bottom:24px; }
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 .calendar-item {
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: .82rem;
+  border-radius: 10px;
+  padding: 10px 14px;
 }
-.calendar-item .ci-label { color:var(--muted); font-size:.72rem; margin-bottom:2px; }
-.calendar-item .ci-value { font-weight:700; }
-.calendar-note { font-size:.78rem; color:var(--muted); margin-top:8px; }
+.calendar-item .ci-label {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.calendar-item .ci-value {
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.calendar-note {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.65;
+}
+@media (max-width: 700px) {
+  .calendar-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
 /* ── Responsive ────────────────────────────────────────── */
 @media (max-width: 900px) {

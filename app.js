@@ -45,6 +45,11 @@ const BRANCH_ELEMENT = ["water","earth","wood","wood","earth","fire","fire","ear
 /* STONES 데이터는 stones-data.js 의 STONE_CATALOG / CATALOG_BY_ELEMENT 로 대체됩니다. */
 
 /* ── Init ─────────────────────────────────────────────── */
+const versionEl = document.querySelector("#app-version");
+if (versionEl && typeof APP_VERSION !== "undefined") {
+  versionEl.textContent = `v${APP_VERSION}`;
+}
+
 unknownTimeChk.addEventListener("change", () => {
   birthTimeInput.disabled = unknownTimeChk.checked;
 });
@@ -153,7 +158,7 @@ function renderResult(r, lunarInfo, meta) {
   resultTitle.textContent = `${name}님의 사주`;
 
   renderPillars(r);
-  renderCalendar(lunarInfo, meta);
+  renderCalendar(lunarInfo, meta, r);
   renderBars(r.elementScore);
   renderDeficient(r.elementScore);
   renderYearLuck(r);
@@ -188,25 +193,59 @@ function renderPillars(r) {
 }
 
 /* 음양력 정보 */
-function renderCalendar(lunarInfo, meta) {
+function renderCalendar(lunarInfo, meta, r) {
   if (!lunarInfo?.ok || !lunarInfo.item) {
-    calendarGrid.innerHTML = `<p class="calendar-note">음양력 정보를 불러오지 못했습니다.</p>`;
+    calendarGrid.innerHTML = "";
+    calendarNote.textContent = "음양력 정보를 불러오지 못했습니다.";
     return;
   }
   const it = lunarInfo.item;
+
+  // 입력 달력 라벨
+  const calLabel = meta.calType === "lunar"
+    ? `음력 ${lunarInfo.requestedLeap === "윤" ? "윤달" : "평달"}`
+    : "양력";
+
+  // 양력 기준: YYYY-MM-DD (요일)
+  const weekStr = it.solWeek ? ` (${it.solWeek})` : "";
+  const solDate = `${it.solYear}-${it.solMonth}-${it.solDay}${weekStr}`;
+
+  // 음력 날짜: YYYY년 M월 D일
+  const lunDate = `${it.lunYear}년 ${Number(it.lunMonth)}월 ${Number(it.lunDay)}일`;
+
+  // 평달/윤달·일수
+  const leapStr  = it.lunLeapmonth === "윤" ? "윤달" : "평달";
+  const ndayStr  = it.lunNday ? `·음력 ${it.lunNday}일 달` : "";
+  const leapLabel = leapStr + ndayStr;
+
+  // 양력 윤년
+  const solLeap = it.solLeapyear === "윤" ? "윤년" : "평년";
+
+  // 계산 보정 여부
+  const correctionLabel = it.lunIljin
+    ? "공식 일진을 일주에 반영"
+    : "공식 날짜 정보 확인";
+
   const items = [
-    ["입력 달력",    meta.calType === "lunar" ? `음력${lunarLeapChk.checked ? " 윤달" : " 평달"}` : "양력"],
-    ["양력",        `${it.solYear}.${it.solMonth}.${it.solDay}`],
-    ["음력",        `${it.lunYear}.${it.lunMonth}.${it.lunDay}`],
-    ["평달/윤달",   it.lunLeapmonth || "-"],
-    ["세차",        it.lunSecha    || "-"],
-    ["월건",        it.lunWolgeon  || "-"],
-    ["일진",        it.lunIljin    || "-"],
+    ["입력 달력",     calLabel],
+    ["양력 기준",     solDate],
+    ["음력 날짜",     lunDate],
+    ["평달/윤달",     leapLabel],
+    ["양력 윤년",     solLeap],
+    ["세차",          it.lunSecha   || "-"],
+    ["월건",          it.lunWolgeon || "-"],
+    ["일진",          it.lunIljin   || "-"],
+    ["율리우스 적일", it.solJd      || "-"],
+    ["계산 보정",     correctionLabel],
   ];
+
   calendarGrid.innerHTML = items.map(([label, value]) =>
     `<div class="calendar-item"><div class="ci-label">${label}</div><div class="ci-value">${value}</div></div>`
   ).join("");
-  calendarNote.textContent = lunarInfo.source ? `출처: ${lunarInfo.source}` : "";
+
+  calendarNote.textContent = meta.calType === "lunar"
+    ? "입력한 음력 날짜를 한국천문연구원 음양력 정보제공 서비스로 양력 변환한 뒤 사주 계산에 반영했습니다."
+    : "입력한 양력 날짜의 음력 정보를 한국천문연구원 음양력 정보제공 서비스로 조회했습니다.";
 }
 
 /* 오행 분포 */
