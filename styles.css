@@ -39,10 +39,6 @@ img           { max-width: 100%; display: block; }
 
 /* intro */
 .intro {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) 400px;
-  gap: 40px;
-  align-items: center;
   margin-bottom: 28px;
 }
 .intro-meta { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
@@ -279,6 +275,73 @@ p  { margin: 0 0 12px; line-height: 1.7; }
 /* 사주 해설 */
 .detailed-reading { margin-bottom:32px; }
 .reading-body p   { line-height:1.8; color:var(--muted); font-size:.9rem; }
+
+/* ── AI 사주 해설 ──────────────────────────────────────── */
+.ai-fortune-section { margin-bottom:32px; }
+
+.ai-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.ai-tab {
+  padding: 7px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.ai-tab:hover   { border-color:var(--earth); color:var(--earth); }
+.ai-tab.active  { background:var(--earth); border-color:var(--earth); color:#fff; }
+.ai-tab:disabled { opacity:.5; cursor:wait; }
+
+.ai-body {
+  background: color-mix(in srgb, var(--earth) 4%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--earth) 20%, var(--line));
+  border-radius: 12px;
+  padding: 20px 24px;
+  min-height: 60px;
+}
+
+.ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.ai-loading::before {
+  content: '';
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--line);
+  border-top-color: var(--earth);
+  border-radius: 50%;
+  animation: ai-spin .8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+
+.ai-content p       { font-size:.92rem; line-height:1.9; color:var(--ink); margin-bottom:14px; }
+.ai-content p:last-child { margin-bottom:0; }
+.ai-error           { color:var(--fire) !important; font-size:.85rem !important; }
+.ai-muted           { color:var(--muted) !important; font-size:.88rem !important; }
+
+/* setup */
+.ai-setup           { font-size:.9rem; }
+.ai-setup ol        { padding-left:1.2em; margin:10px 0 14px; line-height:1.9; }
+.ai-setup a         { color:var(--earth); }
+.ai-setup code      { background:var(--line); padding:1px 5px; border-radius:4px; font-size:.85em; }
+.ai-setup-row       { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.ai-ott-input       { flex:1; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:.9rem; }
+.ai-ott-btn         { flex:none; padding:9px 18px; font-size:.9rem; }
+.ai-ott-result      { color:var(--muted); font-size:.82rem; margin:0; }
 
 /* ── 천연석 추천 ───────────────────────────────────────── */
 .stone-section         { margin-bottom:32px; }

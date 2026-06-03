@@ -10,6 +10,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# PlayMCP 토큰 (민감 정보)
+.fortune-tokens.json
+
 # 에디터
 .vscode/
 *.swp

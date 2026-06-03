@@ -21,9 +21,6 @@
         목·화·토·금·수 오행 분포와 대운·십성·신살 상세 리포트를 제공합니다.
       </p>
     </div>
-    <div class="element-wheel">
-      <img class="element-wheel-image" src="./assets/sajumain.png" alt="오행 원판">
-    </div>
   </section>
 
   <section class="workspace">
@@ -139,7 +136,24 @@
           <div class="reading-body" id="detailed-reading"></div>
         </article>
 
-        <!-- 8. 천연석 추천 -->
+        <!-- 8. AI 사주 해설 -->
+        <section class="ai-fortune-section" id="ai-fortune-section">
+          <div class="section-head">
+            <p class="label">AI 사주 해설</p>
+            <h3>호(虎)가 읽어주는 사주</h3>
+          </div>
+          <div class="ai-tabs" id="ai-tabs">
+            <button class="ai-tab active" data-type="analyze">사주 분석</button>
+            <button class="ai-tab" data-type="daily">오늘의 기운</button>
+            <button class="ai-tab" data-type="year">올해의 흐름</button>
+          </div>
+          <div class="ai-body">
+            <div class="ai-loading hidden" id="ai-loading">AI가 사주를 읽는 중…</div>
+            <div class="ai-content" id="ai-content"></div>
+          </div>
+        </section>
+
+        <!-- 9. 천연석 추천 -->
         <section class="stone-section">
           <div class="section-head">
             <p class="label">천연석 추천</p>

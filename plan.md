@@ -82,6 +82,20 @@
 | 3 | `saju-engine/jijanggan.js` | 지장간/십성/신살 계산 로직 | 완료 |
 | 4 | `saju-engine/index.js` | 전체 엔진 통합 진입점 | 완료 |
 
+## 현재 작업: PlayMCP 사주 AI 해설 연동 (v1.1.0)
+
+PlayMCP 카카오 MCP 서버(`https://playmcp.kakao.com/mcp`)를 연동하여
+사주 입력 후 AI 심층 해설을 결과 화면에 표시합니다.
+
+| # | 파일 | 기능 | 상태 |
+|---|------|------|------|
+| 1 | `dev-server.mjs` | `/api/fortune` 라우트 + MCP HTTP 클라이언트 | 완료 |
+| 2 | `index.html` | AI 사주 해설 섹션 (탭: 사주분석·오늘기운·올해흐름) | 완료 |
+| 3 | `app.js` | `fetchFortune()` / `renderAiFortune()` 함수 | 완료 |
+| 4 | `styles.css` | AI 해설 섹션 스타일 | 완료 |
+
+---
+
 ## 작업 로그
 
 | 날짜 | 작업 내용 | 상태 |
@@ -93,6 +107,7 @@
 | 2026-05-27 | 앱 파일 루트 이전 (saju-five-elements/ 제거, dev-server.mjs 루트 서빙) | 완료 |
 | 2026-05-27 | 공식 음양력 카드 10개 항목 + 하단 안내 개선 | 완료 |
 | 2026-05-27 | 버전 관리 도입 — **v1.0.0** (version.js, CHANGELOG.md) | 완료 |
+| 2026-06-03 | PlayMCP AI 해설 연동 — **v1.1.0** (fortune API, AI 섹션 탭 UI) | 완료 |
 
 ---
 

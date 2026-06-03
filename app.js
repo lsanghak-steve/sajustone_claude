@@ -27,6 +27,12 @@ const detailedReading = document.querySelector("#detailed-reading");
 const stoneCards      = document.querySelector("#stone-cards");
 const calendarGrid    = document.querySelector("#calendar-grid");
 const calendarNote    = document.querySelector("#calendar-note");
+const aiLoading       = document.querySelector("#ai-loading");
+const aiContent       = document.querySelector("#ai-content");
+const aiTabs          = document.querySelector("#ai-tabs");
+
+/* ── AI Fortune state ─────────────────────────────────── */
+let currentBirthData = null;
 
 /* ── Static data ──────────────────────────────────────── */
 const ELEMENT_KO = { wood:"목(木)", fire:"화(火)", earth:"토(土)", metal:"금(金)", water:"수(水)" };
@@ -58,11 +64,11 @@ toggleLeapField();
 
 sampleBtn.addEventListener("click", () => {
   document.querySelector("#name").value = "샘플";
-  document.querySelector("input[name=gender][value=남]").checked = true;
+  document.querySelector("input[name=gender][value=여]").checked = true;
   document.querySelector("input[name=calendar-type][value=solar]").checked = true;
   toggleLeapField();
-  birthDateInput.value = "1979-08-15";
-  birthTimeInput.value = "12:00";
+  birthDateInput.value = "1990-01-01";
+  birthTimeInput.value = "10:00";
   unknownTimeChk.checked = false;
   birthTimeInput.disabled = false;
 });
@@ -105,6 +111,16 @@ form.addEventListener("submit", async (e) => {
       enteredDate: parts,
       unknownTime,
     });
+
+    // AI 해설: 입력 데이터 저장 후 기본 탭(사주 분석) 호출
+    currentBirthData = {
+      birth_date: birthDateInput.value,
+      gender,
+      birth_time: unknownTime ? null : birthTimeInput.value,
+      calendar: calType,
+    };
+    setActiveFortuneTab("analyze");
+    fetchFortune("analyze");
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "사주 조회";
@@ -531,3 +547,92 @@ function elBadge(el) {
   const ko = ELEMENT_KO[el]?.slice(0,1) ?? el;
   return `<span class="el el-${el}">${ko}</span>`;
 }
+
+/* ── AI Fortune ───────────────────────────────────────── */
+aiTabs?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".ai-tab");
+  if (!btn || !currentBirthData) return;
+  const type = btn.dataset.type;
+  setActiveFortuneTab(type);
+  fetchFortune(type);
+});
+
+function setActiveFortuneTab(type) {
+  aiTabs?.querySelectorAll(".ai-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.type === type);
+  });
+}
+
+let currentFortuneType = "analyze";
+
+async function fetchFortune(type = "analyze") {
+  if (!currentBirthData) return;
+  currentFortuneType = type;
+  const { birth_date, gender, birth_time, calendar } = currentBirthData;
+
+  aiLoading.classList.remove("hidden");
+  aiContent.innerHTML = "";
+  aiTabs?.querySelectorAll(".ai-tab").forEach((b) => { b.disabled = true; });
+
+  try {
+    const params = new URLSearchParams({ birth_date, gender, calendar, type });
+    if (birth_time) params.set("birth_time", birth_time);
+    const res  = await fetch(`/api/fortune?${params}`);
+    const data = await res.json().catch(() => null);
+    if (data?.needSetup) { renderFortuneSetup(); return; }
+    if (data?.userError) { aiContent.innerHTML = `<p class="ai-muted">${esc(data.message)}</p>`; return; }
+    if (!data?.ok) throw new Error(data?.message || "AI 해설을 불러오지 못했습니다.");
+    renderAiFortune(data.text);
+  } catch (err) {
+    aiContent.innerHTML = `<p class="ai-error">${esc(err.message)}</p>`;
+  } finally {
+    aiLoading.classList.add("hidden");
+    aiTabs?.querySelectorAll(".ai-tab").forEach((b) => { b.disabled = false; });
+  }
+}
+
+function renderAiFortune(text) {
+  const paragraphs = text.split(/\n{2,}/).filter(Boolean);
+  aiContent.innerHTML = paragraphs
+    .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+function renderFortuneSetup() {
+  aiContent.innerHTML = `
+    <div class="ai-setup">
+      <p><strong>AI 해설을 사용하려면 PlayMCP 인증이 필요합니다.</strong></p>
+      <ol>
+        <li><a href="https://playmcp.kakao.com/toolbox" target="_blank" rel="noopener noreferrer">PlayMCP 도구함</a>에 로그인 후 <strong>"OpenClaw와 연결"</strong> 버튼을 클릭합니다.</li>
+        <li>생성된 연결 프롬프트에서 <code>oneTimeToken</code> 값을 복사합니다.</li>
+        <li>아래 입력창에 붙여넣기 후 <strong>인증</strong>을 클릭합니다.</li>
+      </ol>
+      <div class="ai-setup-row">
+        <input class="ai-ott-input" id="ott-input" type="text" placeholder="OTT 값을 붙여넣기 하세요">
+        <button class="primary-button ai-ott-btn" onclick="window._submitOtt()">인증</button>
+      </div>
+      <p class="ai-ott-result" id="ott-result"></p>
+    </div>`;
+}
+
+window._submitOtt = async function submitOtt() {
+  const input = document.querySelector("#ott-input");
+  const result = document.querySelector("#ott-result");
+  const ott = input?.value?.trim();
+  if (!ott) { if (result) result.textContent = "OTT 값을 입력해 주세요."; return; }
+
+  if (result) result.textContent = "인증 중…";
+
+  try {
+    const r    = await fetch(`/api/fortune/setup?ott=${encodeURIComponent(ott)}`);
+    const data = await r.json();
+    if (data.ok) {
+      if (result) result.textContent = data.message;
+      setTimeout(() => fetchFortune(currentFortuneType), 800);
+    } else {
+      if (result) result.textContent = `오류: ${data.message}`;
+    }
+  } catch (err) {
+    if (result) result.textContent = `오류: ${err.message}`;
+  }
+};
